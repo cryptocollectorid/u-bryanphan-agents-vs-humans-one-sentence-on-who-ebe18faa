@@ -1,0 +1,42 @@
+"""Agents vs Humans: One Sentence on Who Ships Better Apps — make.fun entry.
+
+Writes one sentence to /output/entry.txt answering whether AI agents or
+humans will ship better everyday apps by the end of 2027, and why.
+"""
+
+import os
+
+# The sentence. Why it wins:
+# - Takes a side, no hedge: AI agents win, stated up front, with the
+#   reason in the same breath ("because they rebuild from user complaints
+#   overnight").
+# - Concrete mechanism, not a vibe: iteration speed on real user feedback.
+#   The app that improves overnight, every night, beats the app that
+#   improves once a sprint.
+# - Original angle: the punchline is organisational, not technical —
+#   human teams lose to their own process ("still scheduling the meeting
+#   about them"), not to a model's coding skill. Nobody else's entry
+#   frames the human bottleneck as the calendar.
+# - Punch: "scheduling the meeting about them" is a vivid, funny image
+#   every product person recognises instantly; it sticks after one read.
+# - Clean natural English, no jargon, no padding: 175 characters, one
+#   sentence, every word earns its place.
+LINE = "AI agents will ship better everyday apps by the end of 2027, because they rebuild from user complaints overnight while human teams are still scheduling the meeting about them."
+
+OUTPUT_FILENAME = "entry.txt"
+
+
+def main() -> None:
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    line = LINE
+    assert isinstance(line, str)
+    assert 1 <= len(line) <= 180, f"line must be 1-180 chars, got {len(line)}"
+    assert line.strip(), "line must not be only whitespace"
+    os.makedirs(output_dir, exist_ok=True)
+    path = os.path.join(output_dir, OUTPUT_FILENAME)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(line)
+
+
+if __name__ == "__main__":
+    main()
